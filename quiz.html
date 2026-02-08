@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="icon" type="image/png" href="heart.png">
+<title>For My Love</title>
+
+<style>
+/* ===== BASE ===== */
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: monospace;
+}
+
+.bg-blur {
+    position: fixed;
+    inset: 0;
+    background: url("LandingBG.jpg") center/cover no-repeat;
+    filter: blur(1.5px);
+    z-index: -1;
+}
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* ===== CARD ===== */
+.card {
+    background: rgba(0,0,0,0.6);
+    color: white;
+    padding: 30px 25px;
+    border-radius: 20px;
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+
+    display: none;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s ease;
+}
+
+.card.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== HEARTBEAT ===== */
+.heartbeat {
+    color: #ff4d6d;
+    animation: heartbeat 1.6s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    30% { transform: scale(1.08); }
+}
+
+/* ===== PROGRESS ===== */
+.progress {
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+}
+
+.progress span.active {
+    color: #ff4d6d;
+}
+
+/* ===== BUTTONS ===== */
+.card button {
+    display: block;
+    width: 70%;
+    margin: 10px auto;
+    padding: 12px;
+    border-radius: 30px;
+    border: none;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.card button:hover {
+    transform: scale(1.05);
+}
+
+/* ===== MESSAGE ===== */
+.msg {
+    margin-top: 10px;
+    min-height: 22px;
+    color: #ffb3c6;
+}
+
+/* ===== GIFS ===== */
+.quiz-gif {
+    width: 150px;
+    margin: 10px auto;
+    display: none;
+}
+
+/* SHAKE */
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    50% { transform: translateX(6px); }
+    75% { transform: translateX(-6px); }
+    100% { transform: translateX(0); }
+}
+
+.shake {
+    animation: shake 0.4s;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-blur"></div>
+
+<div class="page">
+
+<!-- INTRO -->
+<div class="card active" id="intro">
+    <h1 class="heartbeat">Little Love Quiz 💕</h1>
+
+    <img src="love2.gif" class="quiz-gif" style="display:block;">
+
+    <p>
+        Okayyy 😏<br>
+        no pressure, no stress…<br>
+        just a cute little quiz to warm your heart 🥰<br><br>
+        Ready? Let’s begin 💖
+    </p>
+
+    <button onclick="startQuiz()">Let’s Begin 💖</button>
+</div>
+
+<!-- QUESTION 1 -->
+<div class="card" id="q1">
+    <div class="progress"><span class="active">♡</span> ♡ ♡</div>
+    <h2>Who makes me smile without trying? 😊</h2>
+
+    <img src="love5.gif" class="quiz-gif success">
+    <img src="love3.gif" class="quiz-gif wrong">
+
+    <button onclick="correctAnswer('q1','q2')">You ❤️</button>
+    <button onclick="wrongAnswer(this,'q1')">Memes</button>
+    <button onclick="wrongAnswer(this,'q1')">Beetroot</button>
+
+    <p class="msg"></p>
+</div>
+
+<!-- QUESTION 2 -->
+<div class="card" id="q2">
+    <div class="progress"><span class="active">♡</span><span class="active">♡</span> ♡</div>
+    <h2>Who owns my heart? ❤️</h2>
+
+    <img src="love5.gif" class="quiz-gif success">
+    <img src="love3.gif" class="quiz-gif wrong">
+
+    <button onclick="correctAnswer('q2','q3')">You 💕</button>
+    <button onclick="wrongAnswer(this,'q2')">Pizza 🍕</button>
+    <button onclick="wrongAnswer(this,'q2')">Netflix 📺</button>
+
+    <p class="msg"></p>
+</div>
+
+<!-- QUESTION 3 -->
+<div class="card" id="q3">
+    <div class="progress">
+        <span class="active">♡</span><span class="active">♡</span><span class="active">♡</span>
+    </div>
+    <h2>Who is my best friend? 🧸</h2>
+
+ <img src="love5.gif" class="quiz-gif success">
+    <img src="love3.gif" class="quiz-gif wrong">
+
+    <button onclick="finishQuiz()">You ❤️</button>
+    <button onclick="wrongAnswer(this,'q3')">Someone else</button>
+    <button onclick="wrongAnswer(this,'q3')">No one</button>
+
+    <p class="msg"></p>
+</div>
+
+</div>
+
+<script>
+const wrongMessages = [
+    "Hmm… try again 😏",
+    "You know the answer 🥺❤️",
+    "Think with your heart 💕"
+];
+
+function startQuiz() {
+    document.getElementById("intro").classList.remove("active");
+    setTimeout(() => {
+        document.getElementById("q1").classList.add("active");
+    }, 400);
+}
+
+function showGif(cardId, type) {
+    const card = document.getElementById(cardId);
+    const gif = card.querySelector("." + type);
+    gif.style.display = "block";
+    setTimeout(() => gif.style.display = "none", 1200);
+}
+
+function wrongAnswer(btn, id) {
+    const msg = document.querySelector(`#${id} .msg`);
+    msg.textContent = wrongMessages[Math.floor(Math.random() * wrongMessages.length)];
+    btn.classList.add("shake");
+    showGif(id, "wrong");
+    setTimeout(() => btn.classList.remove("shake"), 400);
+}
+
+function correctAnswer(current, next) {
+    const msg = document.querySelector(`#${current} .msg`);
+    msg.textContent = "Correct 🥰";
+    showGif(current, "success");
+
+    setTimeout(() => {
+        document.getElementById(current).classList.remove("active");
+        document.getElementById(next).classList.add("active");
+    }, 900);
+}
+
+function finishQuiz() {
+    window.location.href = "proposal.html";
+}
+</script>
+
+</body>
+</html>

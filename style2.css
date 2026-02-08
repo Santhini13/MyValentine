@@ -1,0 +1,101 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: monospace;
+}
+
+/* BACKGROUND */
+.bg-blur {
+    position: fixed;
+    inset: 0;
+    background-image: url("LandingBG.jpg");
+    background-size: cover;
+    background-position: center;
+    filter: blur(1px);
+    z-index: -1;
+}
+
+/* CENTER PAGE */
+.page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* CARD */
+.card {
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    padding: 30px 25px;
+    border-radius: 20px;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+    animation: fadeIn 1s ease forwards;
+}
+
+/* HEADINGS */
+.card h1 {
+    color: #ff4d6d;
+    font-style: italic;
+}
+
+/* BUTTONS */
+.btn {
+    display: inline-block;
+    background: #ff4d6d;
+    color: white;
+    padding: 12px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.btn:hover {
+    box-shadow: 0 0 15px rgba(255, 77, 109, 0.8);
+    transform: translateY(-2px);
+}
+
+/* POPUP OVERLAY */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+/* HEART RAIN */
+.heart {
+    position: fixed;
+    top: -20px;
+    color: #ff4d6d;
+    animation: fall 4s linear forwards;
+    pointer-events: none;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}

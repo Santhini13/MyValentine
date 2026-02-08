@@ -1,0 +1,111 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+@media (max-width: 600px) {
+    .content-row {
+        flex-direction: column;
+    }
+
+    .bear {
+        width: 220px;
+    }
+}
+
+
+.bg-blur {
+    position: fixed;
+    inset: 0;
+    background-image: url("LandingBG.jpg");
+    background-size: cover;
+    background-position: center;
+    filter: blur(1px);
+    z-index: -1;
+}
+
+.card {
+    background: rgba(0, 0, 0, 0.55); /* black with transparency */
+    color: white;
+    padding: 30px 25px;
+    border-radius: 20px;
+    max-width: 500px;
+    margin: auto;
+    text-align: center;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+}
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+.content-row {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.card h1 {
+    color: #ff4d6d; /* romantic red */
+    font-family: monospace;
+    font-style:italic;
+}
+.btn {
+    display: inline-block;
+    background: #ff4d6d;
+    color: white;
+    padding: 12px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+    box-shadow: 0 0 15px rgba(255, 77, 109, 0.8);
+    transform: translateY(-2px);
+}
+.card {
+    animation: fadeIn 1s ease forwards;
+}
+
+
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.type-text {
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid #ff6f91;
+    width: 0;
+    animation: typing 2.8s steps(25, end) forwards, blink 0.7s infinite;
+}
+
+@keyframes typing {
+    to { width: 100%; }
+}
+
+@keyframes blink {
+    50% { border-color: transparent; }
+}
+
+.fade-text {
+    opacity: 0;
+    animation: fadeIn 1.8s ease forwards;
+    animation-delay: 3s;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
